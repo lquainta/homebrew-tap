@@ -1,0 +1,24 @@
+name: Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: brew audit and style
+    runs-on: macos-26
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Style
+        run: brew style lquainta/tap
+      - name: Audit
+        run: brew audit --cask --strict --online lquainta/tap/repohub
