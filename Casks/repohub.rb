@@ -1,6 +1,6 @@
 cask "repohub" do
-  version "0.4.0"
-  sha256 "eef0a7896c18a5eff3afe5823cf60376829fb14c569296c422cbc0c7ad8ec39e"
+  version "0.4.1"
+  sha256 "52908b9d57a9c70fe6aa15febed4ea55e93d63ccc886ee36f387fa53e8662b75"
 
   url "https://github.com/lquainta/RepoHub/releases/download/v#{version}/RepoHub-#{version}.dmg"
   name "RepoHub"
